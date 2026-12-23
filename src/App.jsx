@@ -209,7 +209,8 @@ export default function App() {
 
       <nav className="tabs">
         {tabs.map(([id, label]) => (
-          <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>
+          <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}
+            aria-current={tab === id ? 'page' : undefined}>
             {label}
           </button>
         ))}
@@ -260,7 +261,7 @@ export default function App() {
                   aria-pressed={step.done}
                 >
                   <span className="step-num">{step.done ? '✓' : i + 1}</span>
-                  <span>{step.text}</span>
+                  <span className="step-text">{step.text}</span>
                 </button>
               </li>
             ))}
@@ -347,7 +348,15 @@ function Jobs({ state, setState, today, appliedToday }) {
               {j.salary && <span>{j.salary}</span>}
               {j.location && <span>{j.location}</span>}
               {j.dateApplied && <span>Applied {j.dateApplied}</span>}
-              {j.followUp && <span>Follow up {j.followUp}</span>}
+              {j.followUp && (
+                <span className={j.followUp <= today ? 'urgent' : undefined}>
+                  {j.followUp < today
+                    ? `Follow-up overdue since ${j.followUp}`
+                    : j.followUp === today
+                      ? 'Follow up today'
+                      : `Follow up ${j.followUp}`}
+                </span>
+              )}
             </div>
             {j.notes && <p className="muted">{j.notes}</p>}
             <div className="job-actions">
@@ -414,9 +423,12 @@ function Money({ state, setState, totals }) {
       <ul className="money">
         {state.money.map((m) => (
           <li key={m.id}>
-            <span>{m.label} <small className="muted">{m.date}</small></span>
-            <span className={m.type === 'expense' ? 'neg' : 'pos'}>
+            <span className="money-label">{m.label} <small>{m.date}</small></span>
+            <span className={`money-amount ${m.type === 'expense' ? 'neg' : 'pos'}`}>
               {m.type === 'expense' ? '−' : '+'}{inr(m.amount)}
+              <span className="money-type">
+                {m.type === 'expense' ? 'Expense' : m.type === 'saving' ? 'Saving' : 'Income'}
+              </span>
             </span>
             <button className="danger small" onClick={() => remove(m.id)} aria-label={`Delete ${m.label}`}>✕</button>
           </li>
