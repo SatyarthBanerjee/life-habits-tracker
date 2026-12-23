@@ -1,0 +1,141 @@
+:root {
+  --bg: #0b0f17;
+  --card: #131a28;
+  --card-2: #1a2336;
+  --text: #e8edf7;
+  --muted: #93a1b8;
+  --accent: #6ee7a8;
+  --accent-2: #7cc4ff;
+  --danger: #ff8a8a;
+  --border: #24304a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 80% -10%, #1c2b4a 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.app { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 8px 2px 20px;
+}
+.hero h1 { margin: 0; font-size: clamp(26px, 5vw, 38px); letter-spacing: -0.02em; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+
+.ring { position: relative; width: 84px; height: 84px; flex: 0 0 auto; }
+.ring svg { transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 8; }
+.ring-bg { stroke: var(--border); }
+.ring-fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray .4s ease; }
+.ring-label {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; line-height: 1.1;
+}
+.ring-label span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.stats.inner { margin: 12px 0; }
+.stat {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 12px; display: flex; flex-direction: column; gap: 2px;
+}
+.stat strong { font-size: 18px; }
+.stat span { color: var(--muted); font-size: 12px; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  background: var(--card); color: var(--muted); border: 1px solid var(--border);
+  padding: 9px 16px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600;
+}
+.tab.active { background: var(--accent); color: #06281a; border-color: var(--accent); }
+
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+  padding: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+.card h2 { margin: 0 0 6px; font-size: 20px; }
+.card h3 { margin: 20px 0 8px; }
+.muted { color: var(--muted); }
+
+.habits, .roadmap, .jobs, .money, .history { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+
+.habit, .step {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+  background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 14px; padding: 13px 14px; cursor: pointer; font-size: 15px;
+}
+.habit:hover, .step:hover { border-color: var(--accent-2); }
+.habit.done, .step.done { opacity: .75; }
+.habit.done .habit-text strong, .step.done span:last-child { text-decoration: line-through; }
+.habit-icon { font-size: 20px; }
+.habit-text { flex: 1; display: flex; flex-direction: column; }
+.habit-text small { color: var(--muted); }
+.check {
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border);
+  display: grid; place-items: center; color: #06281a; font-weight: 800; flex: 0 0 auto;
+}
+.habit.done .check { background: var(--accent); border-color: var(--accent); }
+
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--border); flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700;
+}
+.step.done .step-num { background: var(--accent); color: #06281a; }
+
+.form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 6px; }
+.form.single { grid-template-columns: 1fr; }
+.form input, .form select, .form textarea, .job-actions select {
+  background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 12px; font-size: 14px; width: 100%; font-family: inherit;
+}
+.field { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 13px; }
+button { font-family: inherit; }
+.primary {
+  grid-column: 1 / -1; background: var(--accent); color: #06281a; border: 0;
+  padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 15px;
+}
+.form.single .primary { grid-column: auto; }
+
+.job { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.job-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.badge {
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--border); color: var(--text); white-space: nowrap;
+}
+.status-applied { background: #1d3a5f; color: var(--accent-2); }
+.status-interview, .status-screening { background: #4a3a12; color: #ffd479; }
+.status-offer { background: #0f3d27; color: var(--accent); }
+.status-rejected { background: #4a1d1d; color: var(--danger); }
+.job-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: 13px; margin-top: 8px; }
+.job-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.job-actions select { width: auto; padding: 8px 10px; }
+.job-actions button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+.danger { color: var(--danger) !important; }
+.danger.small { background: none; border: 0; cursor: pointer; padding: 4px 6px; }
+
+.money li, .history li {
+  display: flex; align-items: center; gap: 12px; background: var(--card-2);
+  border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px;
+}
+.money li span:first-child { flex: 1; }
+.pos { color: var(--accent); font-weight: 700; }
+.neg { color: var(--danger); font-weight: 700; }
+.history li { display: block; }
+
+.footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 22px; }
+
+@media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .form { grid-template-columns: 1fr; }
+  .hero { align-items: flex-start; }
+}
